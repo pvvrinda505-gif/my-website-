@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Clock with Greeting</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      color: #333;
+      padding: 50px;
+    }
+    #clock {
+      font-size: 48px;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #2a9d8f;
+    }
+    #date {
+      font-size: 22px;
+      margin: 10px 0;
+      color: #264653;
+    }
+    #greeting {
+      font-size: 28px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #e76f51;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h2>✨ Creative Digital Clock ✨</h2>
+  <div class="card">
+    <div id="clock"></div>
+    <div id="date"></div>
+    <div id="greeting"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+
+      // Time
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+      let ampm = hours >= 12 ? "PM" : "AM";
+
+      // Convert to 12-hour format
+      hours = hours % 12;
+      hours = hours ? hours : 12; // 0 becomes 12
+
+      // Add leading zeros
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      seconds = seconds < 10 ? "0" + seconds : seconds;
+
+      let timeString = hours + ":" + minutes + ":" + seconds + " " + ampm;
+      document.getElementById("clock").innerHTML = timeString;
+
+      // Date
+      let days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      let months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      let dayName = days[now.getDay()];
+      let monthName = months[now.getMonth()];
+      let dateString = dayName + ", " + monthName + " " + now.getDate() + ", " + now.getFullYear();
+      document.getElementById("date").innerHTML = dateString;
+
+      // Greeting
+      let greeting = "";
+      if (now.getHours() < 12) {
+        greeting = "🌞 Good Morning!";
+      } else if (now.getHours() < 18) {
+        greeting = "☀️ Good Afternoon!";
+      } else {
+        greeting = "🌙 Good Evening!";
+      }
+      document.getElementById("greeting").innerHTML = greeting;
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>
